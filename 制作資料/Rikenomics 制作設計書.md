@@ -164,7 +164,7 @@ Rikenomics（ep1〜ep3）とNavyGamer（house_01）の両方で、互いに参�
 
 ### 第1話: スパゲッティフィケーション（2026-09-21）
 
-→ [`lessons/LESSONS_1.md`](lessons/LESSONS_1.md)
+→ [`lessons/LESSONS_1.md`](../lessons/LESSONS_1.md)
 
 絵作りより先にカメラワークを組んで手戻りが多発。参考イメージが終盤まで無かったこと、
 アセットの実力(マテリアルのリンク状態等)を早期に検証しなかったことが主因。
@@ -172,7 +172,7 @@ Rikenomics（ep1〜ep3）とNavyGamer（house_01）の両方で、互いに参�
 
 ### 第2話: ストレンジアトラクター（2026-09-23）
 
-→ [`lessons/LESSONS_2.md`](lessons/LESSONS_2.md)
+→ [`lessons/LESSONS_2.md`](../lessons/LESSONS_2.md)
 
 静止画ゲートは一発でOKだったが、アニメーション特有の不具合(先端マーカーのズレ、
 カメラのフレームアウト、演出タイミングの物理的な不整合)が実際に動かすまで発覚しなかった。
@@ -181,7 +181,7 @@ Rikenomics（ep1〜ep3）とNavyGamer（house_01）の両方で、互いに参�
 
 ### 第3話: 太陽系の螺旋（2026-09-27）
 
-→ [`lessons/LESSONS_3.md`](lessons/LESSONS_3.md)
+→ [`lessons/LESSONS_3.md`](../lessons/LESSONS_3.md)
 
 着手前の実測計算で「実測比の螺旋はほぼ直線」という前提を掴めた一方、科学的な正確さの
 落とし穴が多かった(簡略モデルでの傾きの向きの取り違え、存在しない惑星直列、途中の基準系や
@@ -192,7 +192,7 @@ Rikenomics（ep1〜ep3）とNavyGamer（house_01）の両方で、互いに参�
 
 ### 第4話: なぜ渋滞は起きる（一度ボツ→作り直し中、2026-10-03時点）
 
-→ [`lessons/LESSONS_4.md`](lessons/LESSONS_4.md)
+→ [`lessons/LESSONS_4.md`](../lessons/LESSONS_4.md)
 
 着手前に参考画像・時間帯・場所・色まで決めたことで、冒頭の夜の高速道路の絵は2回目で「もうこのクオリティ？」の
 水準に達した。一方で「どんな渋滞を見せるか（大渋滞）」を最初に決めず、計算の確認より絵作りを先行させ、
@@ -203,7 +203,7 @@ Rikenomics（ep1〜ep3）とNavyGamer（house_01）の両方で、互いに参�
 
 ### 第5話: 車と雷（制作中、2026-10-04時点）
 
-→ [`lessons/LESSONS_5.md`](lessons/LESSONS_5.md)
+→ [`lessons/LESSONS_5.md`](../lessons/LESSONS_5.md)
 
 ep4の「動画だけでは理系要素が極薄」を受けて、台本の前に「視聴者が持ち帰るもの」を決め、絵を作る前に電場と電流の計算を回した。
 車は自作し、「本物っぽく見えるCG」を目標に、形は雨なしの確認モードと8方向で詰めた。ライト・グリルは箱を貼ると浮くので、
