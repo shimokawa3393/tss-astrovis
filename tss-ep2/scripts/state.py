@@ -24,9 +24,9 @@ LAYOUTS = {
 # c04: 前半は太陽の光がにじんで視野いっぱいに広がり、輪が埋もれる。後半は黒い円で隠し、残ったもやの中に輪がうっすら
 LAYOUTS["c03_label"] = dict(LAYOUTS["c03"], ring_label=1.0)
 LAYOUTS["c04_glare"] = dict(LAYOUTS["c03"], glare=1.0)
-LAYOUTS["c04"] = dict(LAYOUTS["c03"], occulter=1.0, haze=1.0, ring_alpha=0.15)
+LAYOUTS["c04"] = dict(LAYOUTS["c03"], occulter=1.0, haze=1.0, ring_alpha=0.10)
 # c05: 視野の上に狙った惑星のイメージ（太陽の真後ろで見えないので）。あちこちから輪の全周へ光の筋。c06 は c05 の最後のまま名前
-LAYOUTS["c05"] = dict(LAYOUTS["c04"], ring_alpha=1.0, planet=1.0, streaks=1.0, planet_center_px=(540, 450),
+LAYOUTS["c05"] = dict(LAYOUTS["c04"], ring_alpha=0.18, planet=1.0, streaks=1.0, planet_center_px=(540, 470),
                       planet_radius_px=60)
 assert PROBE_DISTANCE_AU == 1200  # ep1 の props.einstein_ring_ratio() は 1200AU で輪の比を出す
 
@@ -43,10 +43,10 @@ GLARE_UP = (20, 60)  # c04: 太陽の光がにじんで広がり、輪が埋も�
 RING_BURIED = (40, 60)
 OCCULT = (90, 110)  # c04: 黒い円が太陽を覆う
 GLARE_DOWN = (100, 130)  # c04: まぶしさが引いて、コロナのもやが残る
-RING_FAINT = (130, 170, 0.15)  # c04: もやの中に輪がうっすら
+RING_FAINT = (130, 170, 0.10)  # c04: もやの中に輪がうっすら（0.15 はくっきりしすぎ、0.04 は控えめすぎ）
 PLANET_FADE_IN = (10, 35)  # c05: 視野の上に惑星（イメージ）
 STREAKS = (40, 100)  # c05: 惑星のあちこちから輪の全周へ光の筋
-RING_BRIGHTEN = (60, 120)  # c05: 輪が光る
+RING_BRIGHTEN = (60, 120, 0.18)  # c05: 輪が少し明るくなる（1.0 だと c04 のうっすらした輪との差が引っかかる: ユーザー）
 
 
 def _ramp(t, span):
@@ -94,7 +94,7 @@ def scene_state(frame, cut=None):
         s["ring_alpha"] = (1 - _ramp(t, RING_BURIED)) if t < RING_FAINT[0] else RING_FAINT[2] * _smooth(_ramp(t, RING_FAINT))
     elif key == "c05":
         s = dict(LAYOUTS["c05"], planet=_smooth(_ramp(t, PLANET_FADE_IN)), streaks=_smooth(_ramp(t, STREAKS)))
-        s["ring_alpha"] = _lerp(RING_FAINT[2], 1.0, _smooth(_ramp(t, RING_BRIGHTEN)))
+        s["ring_alpha"] = _lerp(RING_FAINT[2], RING_BRIGHTEN[2], _smooth(_ramp(t, RING_BRIGHTEN)))
     else:  # c00・c06: 星だけの宇宙に中央のテロップ（最初と最後。TSS 台本フォーマット）
         s = dict(kind="space")
     s["cut"], s["frame"], s["t"] = cut, frame, t
